@@ -1,0 +1,23 @@
+# Git settings for every machine. bootstrap.sh links ~/.gitconfig to this file.
+# Your name and email stay in ~/.gitconfig, not here: this repo is public.
+
+[init]
+    defaultBranch = main
+[pull]
+    rebase = true           # git pull puts your commits on top, no merge commits
+[push]
+    autoSetupRemote = true  # the first push of a new branch sets its upstream
+[fetch]
+    prune = true            # remove local refs to deleted remote branches
+[rebase]
+    autoStash = true        # pull works with uncommitted changes
+[merge]
+    conflictStyle = zdiff3  # conflicts also show the original lines
+
+# delta: coloured diffs; less and cat when delta is not installed
+[core]
+    pager = "if command -v delta >/dev/null; then delta; else less; fi"
+[interactive]
+    diffFilter = "if command -v delta >/dev/null; then delta --color-only; else cat; fi"
+[delta]
+    navigate = true         # n / N: next / previous file
